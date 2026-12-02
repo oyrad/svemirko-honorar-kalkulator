@@ -7,7 +7,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useCreateReportMutation } from '@/hooks/use-create-report-mutation';
 import { ReportForm } from '@/ui/components/ReportForm';
 import { Loader } from '@/ui/atoms/Loader';
-import { tabSearchString } from '@/hooks/use-selected-tab-query-param';
+import { getHomeLink } from '@/utils/get-home-link';
 
 export interface ReportFormData {
   name: string;
@@ -31,7 +31,7 @@ export default function CreateReport() {
   const [expenses, setExpenses] = useState<Array<Expense>>([]);
 
   const { push } = useRouter();
-  const from = useSearchParams().get('from');
+  const homeLink = getHomeLink(useSearchParams());
 
   const methods = useForm<ReportFormData>({
     defaultValues: REPORT_FORM_DEFAULTS,
@@ -39,7 +39,7 @@ export default function CreateReport() {
 
   const { mutate: createReport, isPending } = useCreateReportMutation({
     onSuccess: () => {
-      push('/');
+      push(homeLink);
       methods.reset();
       setExpenses([]);
     },
@@ -56,7 +56,7 @@ export default function CreateReport() {
             expenses={expenses}
             setExpenses={setExpenses}
             isSubmitLoading={isPending}
-            backLink={from === 'gigs' ? `/?${tabSearchString}=gigs` : '/'}
+            backLink={homeLink}
           />
         </form>
       </FormProvider>

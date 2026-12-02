@@ -11,7 +11,7 @@ import { PersonCard } from '@/ui/components/PersonCard';
 import { getNetRoyalties, getTotalExpenses } from '@/utils/royalties-utils';
 import { OverviewItem } from '@/app/report/[id]/_components/OverviewItem';
 import { BackButton } from '@/ui/components/BackButton';
-import { tabSearchString } from '@/hooks/use-selected-tab-query-param';
+import { getHomeLink } from '@/utils/get-home-link';
 import { Report } from '@/types/types';
 
 interface ReportDetailsProps {
@@ -19,13 +19,14 @@ interface ReportDetailsProps {
 }
 
 export function ReportDetails({ report }: ReportDetailsProps) {
-  const from = useSearchParams().get('from');
+  const searchParams = useSearchParams();
+  const homeLink = getHomeLink(searchParams);
 
   const { push } = useRouter();
 
   const { mutate: deleteReport, isPending: isDeleteLoading } = useDeleteReportMutation({
     onSuccess: () => {
-      push('/');
+      push(homeLink);
     },
   });
 
@@ -43,7 +44,7 @@ export function ReportDetails({ report }: ReportDetailsProps) {
     <>
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-4">
-          <BackButton link={from === 'gigs' ? `/?${tabSearchString}=gigs` : '/'} />
+          <BackButton link={homeLink} />
           <p className="font-semibold text-xl dark:text-white text-ellipsis">{report.name}</p>
         </div>
         {!report.isLocked && (
@@ -59,7 +60,7 @@ export function ReportDetails({ report }: ReportDetailsProps) {
               )}
             </Button>
 
-            <Link href={`/report/${report._id}/edit`}>
+            <Link href={`/report/${report._id}/edit?${searchParams.toString()}`}>
               <Button className="border border-blue-400 dark:border-blue-800 bg-white dark:bg-blue-500 px-2 py-1.5 hover:opacity-75">
                 <PencilSquareIcon className="size-5 text-blue-400 dark:text-black" />
               </Button>

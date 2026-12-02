@@ -22,7 +22,7 @@ export function ReportsTab() {
 
   return (
     <div>
-      <Link href={`/report/create`}>
+      <Link href={`/report/create?year=${selectedYear}`}>
         <Button className="border border-emerald-600 py-1.5 bg-white w-full mb-4 opacity-70 hover:opacity-100 dark:bg-dark-card-background dark:border-gray-600">
           <PlusIcon className="size-10 w-full dark:text-slate-100" />
         </Button>
@@ -30,7 +30,7 @@ export function ReportsTab() {
 
       <div className="flex flex-col gap-2">
         {reports?.map((report) => (
-          <Link key={report._id} href={`/report/${report._id}?from=reports`}>
+          <Link key={report._id} href={`/report/${report._id}?from=reports&year=${selectedYear}`}>
             <Card className="py-3 cursor-pointer shadow-md hover:opacity-75 transition-opacity duration-300 flex justify-between items-center">
               <p className="font-medium">{report.name}</p>
               {!report.isLocked && (

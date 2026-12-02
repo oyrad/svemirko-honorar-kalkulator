@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { Expense } from '@/types/types';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -17,6 +17,8 @@ export default function EditReport() {
   const { push } = useRouter();
   const { id } = useParams();
   const singleId = Array.isArray(id) ? id[0] : id;
+  // Keep `from` and `year` so the report page can still link back to the right tab and year
+  const reportLink = `/report/${singleId}?${useSearchParams().toString()}`;
 
   const { data: report, isPending: isReportLoading, isError } = useReportByIdQuery(singleId);
 
@@ -26,7 +28,7 @@ export default function EditReport() {
 
   const { mutate: editReport, isPending: isSubmitLoading } = useEditReportMutation(singleId, {
     onSuccess: () => {
-      push(`/report/${id}`);
+      push(reportLink);
       methods.reset();
       setExpenses([]);
     },
@@ -51,7 +53,7 @@ export default function EditReport() {
             expenses={expenses}
             setExpenses={setExpenses}
             isSubmitLoading={isSubmitLoading}
-            backLink={`/report/${id}`}
+            backLink={reportLink}
           />
         </form>
       </FormProvider>

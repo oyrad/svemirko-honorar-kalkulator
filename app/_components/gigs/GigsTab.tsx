@@ -59,8 +59,8 @@ export function GigsTab() {
                 key={gig._id}
                 href={
                   gig.reportId
-                    ? `/report/${gig.reportId}?from=gigs`
-                    : `/report/create?gigId=${gig._id}&from=gigs`
+                    ? `/report/${gig.reportId}?from=gigs&year=${selectedYear}`
+                    : `/report/create?gigId=${gig._id}&from=gigs&year=${selectedYear}`
                 }
               >
                 <Gig
