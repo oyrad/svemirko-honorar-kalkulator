@@ -1,3 +1,4 @@
+import connectToDatabase from '@/libs/db';
 import { NextRequest } from 'next/server';
 import Report from '@/models/Report';
 import mongoose from 'mongoose';
@@ -5,12 +6,13 @@ import Gig from '@/models/Gig';
 import { getNetRoyalties, getNetRoyaltiesForAllMembers } from '@/utils/royalties-utils';
 
 export async function GET(request: NextRequest, context: any) {
+  await connectToDatabase();
   const isIdValid = mongoose.isValidObjectId(context.params.id);
   if (!isIdValid) {
     return Response.json({ msg: 'Invalid id' }, { status: 400 });
   }
 
-  const report = await Report.findById(context.params.id);
+  const report = await Report.findById(context.params.id).lean();
 
   if (!report) {
     return Response.json({ msg: 'Report not found' }, { status: 404 });
@@ -19,6 +21,7 @@ export async function GET(request: NextRequest, context: any) {
 }
 
 export async function DELETE(request: NextRequest, context: any) {
+  await connectToDatabase();
   await Report.findByIdAndDelete(context.params.id);
 
   const associatedGigs = await Gig.find({ reportId: context.params.id });
@@ -33,6 +36,7 @@ export async function DELETE(request: NextRequest, context: any) {
 }
 
 export async function PUT(request: NextRequest, context: any) {
+  await connectToDatabase();
   const isIdValid = mongoose.isValidObjectId(context.params.id);
   if (!isIdValid) {
     return Response.json({ msg: 'Invalid id' }, { status: 404 });

@@ -1,3 +1,4 @@
+import connectToDatabase from '@/libs/db';
 import { NextRequest } from 'next/server';
 import mongoose from 'mongoose';
 import Report from '@/models/Report';
@@ -6,6 +7,7 @@ import { getNetRoyalties } from '@/utils/royalties-utils';
 import { sendReportEmails } from '@/emails/send-report-emails';
 
 export async function PUT(request: NextRequest, context: any) {
+  await connectToDatabase();
   const { id } = context.params;
 
   const isIdValid = mongoose.isValidObjectId(id);

@@ -2,11 +2,11 @@
 
 import { AuthContextProvider } from '@/context/AuthContext';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useState } from 'react';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 export function Providers({ children }: PropsWithChildren) {
-  const queryClient = new QueryClient();
+  const [queryClient] = useState(() => new QueryClient());
   return (
     <NuqsAdapter>
       <AuthContextProvider>

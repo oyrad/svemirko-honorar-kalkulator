@@ -1,15 +1,18 @@
+import connectToDatabase from '@/libs/db';
 import Report from '@/models/Report';
 import { NextRequest } from 'next/server';
 import Gig from '@/models/Gig';
 import { getNetRoyalties, getNetRoyaltiesForAllMembers } from '@/utils/royalties-utils';
 
 export async function GET() {
-  const reports = await Report.find().sort({ createdAt: -1 });
+  await connectToDatabase();
+  const reports = await Report.find().sort({ createdAt: -1 }).lean();
 
   return Response.json(reports, { status: 200 });
 }
 
 export async function POST(request: NextRequest) {
+  await connectToDatabase();
   const { name, grossRoyalties, isThereBookingFee, split, expenses, isLocked, gigIds } =
     await request.json();
 
