@@ -4,6 +4,7 @@ import {
   useSelectedYearQueryParam,
 } from '@/hooks/use-selected-year-query-param';
 import { GigsPerYear } from '@/app/_components/stats/GigsPerYear';
+import { EarningsPerMemberPerYear } from '@/app/_components/stats/EarningsPerMemberPerYear';
 import { RoyaltiesPerYear } from '@/app/_components/stats/RoyaltiesPerYear';
 import { useReportsQuery } from '@/hooks/use-reports-query';
 import { useGigsQuery } from '@/hooks/use-gigs-query';
@@ -69,6 +70,7 @@ export function StatsTab() {
       {isAllYears ? (
         // Monthly charts would mix months from different years, so compare years instead
         <>
+          <EarningsPerMemberPerYear reports={reports} />
           <GigsPerYear gigs={gigs} />
           <RoyaltiesPerYear reports={reports} />
         </>
