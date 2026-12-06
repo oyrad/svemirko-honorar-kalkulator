@@ -7,19 +7,14 @@ interface RoyaltiesPerYearProps {
 }
 
 export function RoyaltiesPerYear({ reports }: RoyaltiesPerYearProps) {
-  const reports23 = reports.filter((report) => report.year === '2023');
-  const reports24 = reports.filter((report) => report.year === '2024');
-  const reports25 = reports.filter((report) => report.year === '2025');
+  const royaltiesByYear = reports.reduce<Record<string, number>>((acc, report) => {
+    acc[report.year] = (acc[report.year] ?? 0) + Number(report.netRoyalties);
+    return acc;
+  }, {});
 
-  const royalties23 = reports23.reduce((acc, report) => acc + parseInt(report.netRoyalties), 0);
-  const royalties24 = reports24.reduce((acc, report) => acc + parseInt(report.netRoyalties), 0);
-  const royalties25 = reports25.reduce((acc, report) => acc + parseInt(report.netRoyalties), 0);
-
-  const chartData = [
-    { name: '2023', pay: royalties23 },
-    { name: '2024', pay: royalties24 },
-    { name: '2025', pay: royalties25 },
-  ];
+  const chartData = Object.keys(royaltiesByYear)
+    .sort()
+    .map((year) => ({ name: year, pay: Math.round(royaltiesByYear[year]) }));
 
   return (
     <Card className="dark:bg-white">

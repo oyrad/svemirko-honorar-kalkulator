@@ -1,6 +1,6 @@
 'use client';
 
-import { useSelectedYearQueryParam } from '@/hooks/use-selected-year-query-param';
+import { ALL_YEARS, useSelectedYearQueryParam } from '@/hooks/use-selected-year-query-param';
 import { cn } from '@/utils/cn';
 
 interface YearSelectProps {
@@ -19,6 +19,7 @@ export function YearSelect({ className = '' }: YearSelectProps) {
         className,
       )}
     >
+      <option value={ALL_YEARS}>Sve</option>
       <option value="2026">2026</option>
       <option value="2025">2025</option>
       <option value="2024">2024</option>

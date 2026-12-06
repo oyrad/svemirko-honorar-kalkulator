@@ -1,4 +1,10 @@
-import { useSelectedYearQueryParam } from '@/hooks/use-selected-year-query-param';
+import {
+  ALL_YEARS,
+  matchesSelectedYear,
+  useSelectedYearQueryParam,
+} from '@/hooks/use-selected-year-query-param';
+import { GigsPerYear } from '@/app/_components/stats/GigsPerYear';
+import { RoyaltiesPerYear } from '@/app/_components/stats/RoyaltiesPerYear';
 import { useReportsQuery } from '@/hooks/use-reports-query';
 import { useGigsQuery } from '@/hooks/use-gigs-query';
 import { Loader } from '@/ui/atoms/Loader';
@@ -12,13 +18,18 @@ export function StatsTab() {
   const [selectedYear] = useSelectedYearQueryParam();
 
   const { data: reports } = useReportsQuery({
-    select: (data) => data.filter((report) => report.year === selectedYear && report.isLocked),
+    select: (data) =>
+      data.filter((report) => matchesSelectedYear(report.year, selectedYear) && report.isLocked),
   });
 
   const { data: gigs } = useGigsQuery({
     select: (data) =>
-      data.filter((gig) => gig.date.split('-')[0] === selectedYear && gig.isPaidOut),
+      data.filter(
+        (gig) => matchesSelectedYear(gig.date.split('-')[0], selectedYear) && gig.isPaidOut,
+      ),
   });
+
+  const isAllYears = selectedYear === ALL_YEARS;
 
   if (!reports || !gigs) {
     return <Loader />;
@@ -55,13 +66,19 @@ export function StatsTab() {
         />
       </Card>
 
-      <GigsPerMonth gigs={gigs} />
-      <RoyaltiesPerMonth reports={reports} gigs={gigs} />
-      <RoyaltiesPerPerson reports={reports} gigs={gigs} />
-
-      {/*<hr />*/}
-
-      {/*<RoyaltiesPerYear reports={reports} />*/}
+      {isAllYears ? (
+        // Monthly charts would mix months from different years, so compare years instead
+        <>
+          <GigsPerYear gigs={gigs} />
+          <RoyaltiesPerYear reports={reports} />
+        </>
+      ) : (
+        <>
+          <GigsPerMonth gigs={gigs} />
+          <RoyaltiesPerMonth reports={reports} gigs={gigs} />
+          <RoyaltiesPerPerson reports={reports} gigs={gigs} />
+        </>
+      )}
     </>
   );
 }

@@ -2,14 +2,18 @@ import { useGigsQuery } from '@/hooks/use-gigs-query';
 import { Loader } from '@/ui/atoms/Loader';
 import Link from 'next/link';
 import { Gig } from '@/app/_components/gigs/Gig';
-import { useSelectedYearQueryParam } from '@/hooks/use-selected-year-query-param';
+import {
+  matchesSelectedYear,
+  useSelectedYearQueryParam,
+} from '@/hooks/use-selected-year-query-param';
 import { Card } from '@/ui/atoms/Card';
 
 export function GigsTab() {
   const [selectedYear] = useSelectedYearQueryParam();
 
   const { data: gigs, isPending } = useGigsQuery({
-    select: (data) => data.filter((gig) => gig.date.split('-')[0] === selectedYear),
+    select: (data) =>
+      data.filter((gig) => matchesSelectedYear(gig.date.split('-')[0], selectedYear)),
   });
 
   const upcomingGigs = gigs
