@@ -12,7 +12,7 @@ export async function GET(request: NextRequest, context: any) {
     return Response.json({ msg: 'Invalid id' }, { status: 400 });
   }
 
-  const report = await Report.findById(context.params.id).lean();
+  const report = await Report.findById(context.params.id);
 
   if (!report) {
     return Response.json({ msg: 'Report not found' }, { status: 404 });

@@ -6,7 +6,7 @@ import { getNetRoyalties, getNetRoyaltiesForAllMembers } from '@/utils/royalties
 
 export async function GET() {
   await connectToDatabase();
-  const reports = await Report.find().sort({ createdAt: -1 }).lean();
+  const reports = await Report.find().sort({ createdAt: -1 });
 
   return Response.json(reports, { status: 200 });
 }
